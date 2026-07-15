@@ -1,11 +1,11 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>RK Hotels Billing Network Monitor (24x7 NOC)</title>
     <style>
-        /* CSS VARIABLES & THEMING */
+        /* ── CSS VARIABLES & THEMING ── */
         :root {
             --bg-base: #0a0e17;
             --bg-card: rgba(16, 24, 48, 0.75);
@@ -13,13 +13,13 @@
             --border-color: rgba(40, 60, 110, 0.4);
             --text-main: #f1f5f9;
             --text-muted: #94a3b8;
-            
-            --color-excellent: #00f0ff; /* Cyan */
-            --color-good: #10b981;      /* Emerald */
-            --color-average: #eab308;   /* Yellow */
-            --color-slow: #f97316;      /* Orange */
-            --color-poor: #ef4444;      /* Red */
-            --color-down: #7f1d1d;      /* Dark Deep Red */
+
+            --color-excellent: #00f0ff;
+            --color-good: #10b981;
+            --color-average: #eab308;
+            --color-slow: #f97316;
+            --color-poor: #ef4444;
+            --color-down: #7f1d1d;
 
             --glow-excellent: 0 0 15px rgba(0, 240, 255, 0.4);
             --glow-good: 0 0 15px rgba(16, 185, 129, 0.4);
@@ -39,7 +39,7 @@
             --glow-good: 0 4px 12px rgba(16, 180, 120, 0.2);
         }
 
-        /* BASE STYLES & RESET */
+        /* ── BASE RESET ── */
         * {
             box-sizing: border-box;
             margin: 0;
@@ -53,11 +53,10 @@
             font-family: var(--font-stack);
             overflow-x: hidden;
             transition: background-color 0.3s ease, color 0.3s ease;
-            position: relative;
             min-height: 100vh;
+            position: relative;
         }
 
-        /* BACKGROUND PARTICLES */
         #particleCanvas {
             position: fixed;
             top: 0;
@@ -68,7 +67,7 @@
             pointer-events: none;
         }
 
-        /* APP LAYOUT */
+        /* ── APP LAYOUT ── */
         .app-container {
             max-width: 1600px;
             margin: 0 auto;
@@ -79,7 +78,7 @@
             min-height: 100vh;
         }
 
-        /* GLASS CARD COMMON STYLE */
+        /* ── GLASS CARD ── */
         .glass-card {
             background: var(--bg-card);
             border: 1px solid var(--border-color);
@@ -90,12 +89,11 @@
             box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.3);
             transition: transform 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
         }
-
         .glass-card:hover {
             border-color: rgba(100, 140, 220, 0.6);
         }
 
-        /* HEADER SECTION */
+        /* ── HEADER ── */
         header {
             display: flex;
             justify-content: space-between;
@@ -117,24 +115,43 @@
             align-items: flex-end;
             gap: 3px;
         }
-
         .signal-bar {
             width: 6px;
             background-color: var(--text-muted);
             border-radius: 2px;
             transition: height 0.3s ease, background-color 0.3s ease;
         }
-        .signal-bar-1 { height: 25%; }
-        .signal-bar-2 { height: 50%; }
-        .signal-bar-3 { height: 75%; }
-        .signal-bar-4 { height: 100%; }
+        .signal-bar-1 {
+            height: 25%;
+        }
+        .signal-bar-2 {
+            height: 50%;
+        }
+        .signal-bar-3 {
+            height: 75%;
+        }
+        .signal-bar-4 {
+            height: 100%;
+        }
 
-        .connected .signal-bar { background-color: var(--color-good); box-shadow: var(--glow-good); }
-        .excellent .signal-bar { background-color: var(--color-excellent); box-shadow: var(--glow-excellent); }
-        .disconnected .signal-bar { background-color: var(--color-poor) !important; height: 15% !important; animation: blink 1s infinite; }
+        .connected .signal-bar {
+            background-color: var(--color-good);
+            box-shadow: var(--glow-good);
+        }
+        .excellent .signal-bar {
+            background-color: var(--color-excellent);
+            box-shadow: var(--glow-excellent);
+        }
+        .disconnected .signal-bar {
+            background-color: var(--color-poor) !important;
+            height: 15% !important;
+            animation: blink 1s infinite;
+        }
 
         @keyframes blink {
-            50% { opacity: 0.3; }
+            50% {
+                opacity: 0.3;
+            }
         }
 
         .brand-text h1 {
@@ -145,7 +162,6 @@
             -webkit-background-clip: text;
             -webkit-text-fill-color: transparent;
         }
-
         .brand-text p {
             font-size: 0.8rem;
             color: var(--text-muted);
@@ -173,12 +189,10 @@
             gap: 8px;
             transition: all 0.2s ease;
         }
-
         .btn:hover {
             background: rgba(100, 140, 220, 0.3);
             border-color: var(--color-excellent);
         }
-
         .btn-primary {
             background: linear-gradient(135deg, #00f0ff, #0284c7);
             color: #0a0e17;
@@ -190,7 +204,6 @@
             box-shadow: var(--glow-excellent);
         }
 
-        /* STATUS BADGES & LIVE CLOCK */
         .live-clock-card {
             display: flex;
             gap: 20px;
@@ -200,46 +213,41 @@
             padding: 8px 15px;
             border-radius: 10px;
         }
-
         .clock-item {
             display: flex;
             flex-direction: column;
             align-items: flex-start;
         }
-
         .clock-label {
             font-size: 0.65rem;
             text-transform: uppercase;
             color: var(--text-muted);
             letter-spacing: 1px;
         }
-
         .clock-val {
             font-family: monospace;
             font-size: 1.1rem;
             font-weight: 700;
         }
 
-        /* MAIN MONITORING ZONE */
+        /* ── GRID MAIN ── */
         .grid-main {
             display: grid;
             grid-template-columns: 1.2fr 1.8fr 1fr;
             gap: 20px;
         }
-
         @media (max-width: 1200px) {
             .grid-main {
                 grid-template-columns: 1fr;
             }
         }
 
-        /* NETWORK INFO PANEL (LEFT) */
+        /* ── LEFT PANEL ── */
         .panel-info {
             display: flex;
             flex-direction: column;
             gap: 15px;
         }
-
         .info-row {
             display: flex;
             justify-content: space-between;
@@ -247,22 +255,18 @@
             padding: 10px 0;
             border-bottom: 1px solid rgba(255, 255, 255, 0.05);
         }
-
         .info-row:last-child {
             border-bottom: none;
         }
-
         .info-label {
             font-size: 0.85rem;
             color: var(--text-muted);
         }
-
         .info-value {
             font-size: 0.9rem;
             font-weight: 700;
             text-align: right;
         }
-
         .status-pill {
             padding: 4px 10px;
             border-radius: 20px;
@@ -274,42 +278,38 @@
             gap: 6px;
         }
 
-        /* ALARM SYSTEM CARD */
+        /* ── ALARM CARD ── */
         .alarm-card {
             border: 1.5px solid var(--border-color);
         }
-
         .alarm-card.armed {
             border-color: var(--color-poor);
             box-shadow: 0 0 10px rgba(239, 68, 68, 0.2);
         }
-
         .alarm-status-indicator {
             display: flex;
             align-items: center;
             gap: 10px;
             margin-bottom: 15px;
         }
-
         .alarm-dot {
             width: 10px;
             height: 10px;
             border-radius: 50%;
             background-color: var(--text-muted);
+            transition: background-color 0.3s ease;
         }
-
         .armed .alarm-dot {
             background-color: var(--color-poor);
             animation: blink 1s infinite;
         }
-
         .alarm-controls {
             display: grid;
             grid-template-columns: 1fr 1fr;
             gap: 8px;
         }
 
-        /* LARGE GAUGE ZONE (CENTER) */
+        /* ── GAUGE (CENTER) ── */
         .panel-gauge {
             display: flex;
             flex-direction: column;
@@ -318,7 +318,6 @@
             position: relative;
             min-height: 450px;
         }
-
         .live-status-large {
             margin-top: 10px;
             font-size: 1.8rem;
@@ -328,45 +327,31 @@
             transition: color 0.3s ease;
         }
 
-        /* CUSTOM SVG SPEEDOMETER */
         .speedometer-container {
             position: relative;
             width: 320px;
             height: 320px;
         }
-
         .gauge-svg {
             width: 100%;
             height: 100%;
             transform: rotate(-90deg);
         }
-
         .gauge-track {
             fill: none;
             stroke: rgba(255, 255, 255, 0.05);
             stroke-width: 16;
             stroke-linecap: round;
         }
-
         .gauge-fill {
             fill: none;
             stroke: url(#gaugeGradient);
             stroke-width: 16;
             stroke-linecap: round;
-            stroke-dasharray: 754; /* 2 * PI * r (r=120) */
+            stroke-dasharray: 754;
             stroke-dashoffset: 754;
             transition: stroke-dashoffset 0.5s cubic-bezier(0.1, 0.8, 0.2, 1);
         }
-
-        .gauge-ticks {
-            position: absolute;
-            top: 0;
-            left: 0;
-            width: 100%;
-            height: 100%;
-            pointer-events: none;
-        }
-
         .gauge-needle {
             position: absolute;
             top: 50%;
@@ -380,7 +365,6 @@
             box-shadow: var(--glow-excellent);
             border-radius: 4px 4px 0 0;
         }
-
         .gauge-center-cap {
             position: absolute;
             top: 50%;
@@ -393,7 +377,6 @@
             box-shadow: 0 0 15px rgba(255, 255, 255, 0.8);
             z-index: 5;
         }
-
         .gauge-overlay {
             position: absolute;
             top: 0;
@@ -408,7 +391,6 @@
             pointer-events: none;
             margin-top: 25px;
         }
-
         .gauge-value {
             font-size: 3.5rem;
             font-weight: 900;
@@ -416,7 +398,6 @@
             line-height: 1;
             letter-spacing: -1px;
         }
-
         .gauge-unit {
             font-size: 0.9rem;
             text-transform: uppercase;
@@ -426,14 +407,13 @@
             margin-top: 5px;
         }
 
-        /* TRIPLE MINI GAUGES (RIGHT / AUXILIARY) */
+        /* ── AUX METERS ── */
         .aux-meters {
             display: flex;
             flex-direction: column;
             gap: 15px;
             justify-content: space-between;
         }
-
         .mini-card {
             display: flex;
             align-items: center;
@@ -443,20 +423,17 @@
             border: 1px solid var(--border-color);
             border-radius: 10px;
         }
-
         .mini-gauge {
             position: relative;
             width: 70px;
             height: 70px;
             flex-shrink: 0;
         }
-
         .mini-gauge-svg {
             width: 100%;
             height: 100%;
             transform: rotate(-90deg);
         }
-
         .mini-gauge-val {
             position: absolute;
             top: 50%;
@@ -466,50 +443,43 @@
             font-weight: 700;
             font-size: 0.95rem;
         }
-
         .mini-info {
             display: flex;
             flex-direction: column;
         }
-
         .mini-label {
             font-size: 0.75rem;
             text-transform: uppercase;
             color: var(--text-muted);
             font-weight: 600;
         }
-
         .mini-num {
             font-size: 1.4rem;
             font-weight: 800;
         }
 
-        /* STATISTICS & CHARTS */
+        /* ── CHARTS ── */
         .grid-charts {
             display: grid;
             grid-template-columns: 2fr 1fr;
             gap: 20px;
         }
-
         @media (max-width: 900px) {
             .grid-charts {
                 grid-template-columns: 1fr;
             }
         }
 
-        /* LIVE CHART */
         .chart-panel-header {
             display: flex;
             justify-content: space-between;
             align-items: center;
             margin-bottom: 15px;
         }
-
         .chart-selector {
             display: flex;
             gap: 5px;
         }
-
         .chart-tab {
             background: rgba(255, 255, 255, 0.05);
             border: 1px solid transparent;
@@ -520,7 +490,6 @@
             font-size: 0.75rem;
             font-weight: 700;
         }
-
         .chart-tab.active {
             background: var(--bg-card-hover);
             border-color: var(--color-excellent);
@@ -532,19 +501,16 @@
             width: 100%;
             height: 220px;
         }
-
         #historyChart {
             width: 100%;
             height: 100%;
         }
 
-        /* METRICS GRID */
         .metrics-grid {
             display: grid;
             grid-template-columns: repeat(2, 1fr);
             gap: 10px;
         }
-
         .metric-mini-box {
             background: rgba(20, 30, 60, 0.25);
             border: 1px solid rgba(255, 255, 255, 0.05);
@@ -553,14 +519,12 @@
             display: flex;
             flex-direction: column;
         }
-
         .metric-mini-box span:first-child {
             font-size: 0.7rem;
             text-transform: uppercase;
             color: var(--text-muted);
             font-weight: 600;
         }
-
         .metric-mini-box span:last-child {
             font-size: 1.15rem;
             font-weight: 800;
@@ -568,20 +532,18 @@
             margin-top: 4px;
         }
 
-        /* SYSTEM LOGS & CONSOLE */
+        /* ── LOGS ── */
         .grid-logs {
             display: grid;
             grid-template-columns: 1fr;
             gap: 20px;
         }
-
         .log-panel-header {
             display: flex;
             justify-content: space-between;
             align-items: center;
             margin-bottom: 12px;
         }
-
         .log-container {
             height: 180px;
             overflow-y: auto;
@@ -595,7 +557,6 @@
             flex-direction: column;
             gap: 8px;
         }
-
         .log-entry {
             display: flex;
             gap: 15px;
@@ -603,22 +564,30 @@
             padding-bottom: 4px;
             border-bottom: 1px solid rgba(255, 255, 255, 0.03);
         }
-
         .log-time {
             color: var(--color-excellent);
             flex-shrink: 0;
         }
-
         .log-msg {
             color: var(--text-main);
             word-break: break-all;
         }
+        .log-entry.info {
+            border-left: 3px solid var(--color-excellent);
+            padding-left: 6px;
+        }
+        .log-entry.warn {
+            border-left: 3px solid var(--color-average);
+            padding-left: 6px;
+            color: var(--color-average);
+        }
+        .log-entry.error {
+            border-left: 3px solid var(--color-poor);
+            padding-left: 6px;
+            color: var(--color-poor);
+        }
 
-        .log-entry.info { border-left: 3px solid var(--color-excellent); padding-left: 6px; }
-        .log-entry.warn { border-left: 3px solid var(--color-average); padding-left: 6px; color: var(--color-average); }
-        .log-entry.error { border-left: 3px solid var(--color-poor); padding-left: 6px; color: var(--color-poor); }
-
-        /* FOOTER */
+        /* ── FOOTER ── */
         footer {
             text-align: center;
             padding: 10px 0;
@@ -628,7 +597,7 @@
             margin-top: auto;
         }
 
-        /* EMERGENCY FULL-SCREEN DOWN OVERLAY */
+        /* ── EMERGENCY OVERLAY ── */
         #downOverlay {
             position: fixed;
             top: 0;
@@ -644,12 +613,15 @@
             color: #ffffff;
             animation: pulseRedBg 2s infinite alternate;
         }
-
         @keyframes pulseRedBg {
-            0% { opacity: 0.95; }
-            100% { opacity: 1; filter: saturate(1.2); }
+            0% {
+                opacity: 0.95;
+            }
+            100% {
+                opacity: 1;
+                filter: saturate(1.2);
+            }
         }
-
         .down-inner {
             text-align: center;
             max-width: 600px;
@@ -660,12 +632,16 @@
             box-shadow: 0 0 50px rgba(239, 68, 68, 0.8);
             animation: scaleIn 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
         }
-
         @keyframes scaleIn {
-            from { transform: scale(0.8); opacity: 0; }
-            to { transform: scale(1); opacity: 1; }
+            from {
+                transform: scale(0.8);
+                opacity: 0;
+            }
+            to {
+                transform: scale(1);
+                opacity: 1;
+            }
         }
-
         .down-title {
             font-size: 3rem;
             font-weight: 900;
@@ -674,12 +650,15 @@
             margin-bottom: 20px;
             animation: emergencyFlash 1s infinite;
         }
-
         @keyframes emergencyFlash {
-            0%, 100% { opacity: 1; }
-            50% { opacity: 0.3; }
+            0%,
+            100% {
+                opacity: 1;
+            }
+            50% {
+                opacity: 0.3;
+            }
         }
-
         .down-stats {
             margin: 25px 0;
             font-family: monospace;
@@ -689,10 +668,13 @@
             gap: 10px;
         }
 
-        /* LOADING ANIMATION AT START */
+        /* ── LOADING SCREEN ── */
         .loading-screen {
             position: fixed;
-            top:0; left:0; width:100%; height:100%;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
             background: var(--bg-base);
             z-index: 99999;
             display: flex;
@@ -701,7 +683,6 @@
             align-items: center;
             transition: opacity 0.5s ease, visibility 0.5s ease;
         }
-
         .spinner {
             width: 80px;
             height: 80px;
@@ -710,39 +691,134 @@
             border-radius: 50%;
             animation: spin 1s linear infinite;
         }
-
         @keyframes spin {
-            0% { transform: rotate(0deg); }
-            100% { transform: rotate(360deg); }
+            0% {
+                transform: rotate(0deg);
+            }
+            100% {
+                transform: rotate(360deg);
+            }
+        }
+
+        /* ── AUDIO READY BADGE ── */
+        .audio-ready-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            font-size: 0.7rem;
+            font-weight: 700;
+            color: var(--color-good);
+            background: rgba(16, 185, 129, 0.15);
+            border: 1px solid var(--color-good);
+            padding: 4px 10px;
+            border-radius: 20px;
+            letter-spacing: 0.5px;
+        }
+        .audio-ready-badge .dot {
+            width: 7px;
+            height: 7px;
+            border-radius: 50%;
+            background: var(--color-good);
+            display: inline-block;
+            animation: pulse-dot 1.5s ease-in-out infinite;
+        }
+        @keyframes pulse-dot {
+            0%,
+            100% {
+                opacity: 1;
+                transform: scale(1);
+            }
+            50% {
+                opacity: 0.4;
+                transform: scale(0.8);
+            }
+        }
+
+        /* ── AUDIO FALLBACK OVERLAY ── */
+        #audioEnableOverlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.85);
+            z-index: 99998;
+            display: none;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            color: #fff;
+            cursor: pointer;
+            backdrop-filter: blur(6px);
+        }
+        #audioEnableOverlay .inner {
+            text-align: center;
+            padding: 40px;
+            border-radius: 16px;
+            background: rgba(16, 24, 48, 0.9);
+            border: 1px solid var(--color-excellent);
+            max-width: 440px;
+        }
+        #audioEnableOverlay h2 {
+            font-size: 1.8rem;
+            margin-bottom: 10px;
+            color: var(--color-excellent);
+        }
+        #audioEnableOverlay p {
+            font-size: 1rem;
+            color: var(--text-muted);
+            margin-bottom: 20px;
+        }
+        #audioEnableOverlay .btn-primary {
+            font-size: 1.2rem;
+            padding: 12px 32px;
         }
     </style>
 </head>
-<body class="connected">
+<body>
 
+    <!-- ─── CANVAS PARTICLES ─── -->
     <canvas id="particleCanvas"></canvas>
 
+    <!-- ─── LOADING SCREEN ─── -->
     <div id="loadingScreen" class="loading-screen">
         <div class="spinner"></div>
-        <h2 style="margin-top: 25px; font-weight: 700; color: var(--color-excellent);">Initializing Core Telemetry...</h2>
-        <p style="color: var(--text-muted); margin-top: 5px;">Calibrating Speedometer & Native Graphics Engines</p>
+        <h2 style="margin-top:25px;font-weight:700;color:var(--color-excellent);">Initializing Core Telemetry…</h2>
+        <p style="color:var(--text-muted);margin-top:5px;">Loading audio engine &amp; calibrating sensors</p>
+        <div style="margin-top:15px;font-size:0.8rem;color:var(--text-muted);">
+            <span id="audioLoadStatus">🔊 Preloading siren…</span>
+        </div>
     </div>
 
+    <!-- ─── AUDIO ENABLE FALLBACK ─── -->
+    <div id="audioEnableOverlay">
+        <div class="inner">
+            <h2>🔊 Enable Audio</h2>
+            <p>Your browser requires a click to activate the siren sound engine.<br />Click anywhere to enable.</p>
+            <button class="btn btn-primary" id="audioEnableBtn">Enable Audio</button>
+        </div>
+    </div>
+
+    <!-- ─── EMERGENCY OVERLAY ─── -->
     <div id="downOverlay">
         <div class="down-inner">
             <div class="down-title">🚨 INTERNET DISCONNECTED 🚨</div>
-            <p style="font-size: 1.2rem; margin-bottom: 15px; color: #f87171;">The billing desk network connection is offline.</p>
+            <p style="font-size:1.2rem;margin-bottom:15px;color:#f87171;">The billing desk network connection is offline.</p>
             <div class="down-stats">
-                <div>Offline Since: <span id="offlineSinceText" style="color: #ffffff; font-weight: bold;">--:--:--</span></div>
-                <div>System Status: <span style="color: #ef4444; font-weight: bold;">ALARM TRIGGERED</span></div>
+                <div>Offline Since: <span id="offlineSinceText" style="color:#fff;font-weight:bold;">--:--:--</span></div>
+                <div>System Status: <span style="color:#ef4444;font-weight:bold;">ALARM TRIGGERED</span></div>
             </div>
-            <div style="display: flex; gap: 10px; justify-content: center;">
-                <button class="btn btn-primary" style="background: #ef4444; color: white;" onclick="muteSirenFromOverlay()">MUTE SIREN</button>
-                <button class="btn" style="border-color: white; color: white;" onclick="retryConnectionNow()">RETRY CONNECTION</button>
+            <div style="display:flex;gap:10px;justify-content:center;">
+                <button class="btn btn-primary" style="background:#ef4444;color:#fff;" onclick="muteSirenFromOverlay()">MUTE SIREN</button>
+                <button class="btn" style="border-color:#fff;color:#fff;" onclick="retryConnectionNow()">RETRY CONNECTION</button>
             </div>
         </div>
     </div>
 
+    <!-- ─── MAIN APP ─── -->
     <div class="app-container">
+
+        <!-- HEADER -->
         <header class="glass-card">
             <div class="header-title-block">
                 <div class="signal-icon" id="headerSignal">
@@ -766,26 +842,35 @@
                     <span class="clock-label">Clock</span>
                     <span class="clock-val" id="liveTime">00:00:00</span>
                 </div>
+                <div class="clock-item" style="border-left:1px solid var(--border-color);padding-left:12px;">
+                    <span class="clock-label">Siren</span>
+                    <span class="clock-val" id="sirenStatusBadge" style="font-size:0.85rem;">
+                        <span class="audio-ready-badge"><span class="dot"></span>READY</span>
+                    </span>
+                </div>
             </div>
 
             <div class="header-controls">
-                <button class="btn" id="btnTheme" title="Toggle Light/Dark Theme">🌓 Theme</button>
-                <button class="btn" id="btnFullscreen" title="Toggle Fullscreen Mode">⛶ Fullscreen</button>
+                <button class="btn" id="btnTheme" title="Toggle Theme">🌓 Theme</button>
+                <button class="btn" id="btnFullscreen" title="Toggle Fullscreen">⛶ Fullscreen</button>
                 <button class="btn btn-primary" id="btnManualTest">⚡ Speed Test</button>
             </div>
         </header>
 
+        <!-- MAIN GRID -->
         <div class="grid-main">
+
+            <!-- LEFT: INFO -->
             <div class="panel-info">
                 <div class="glass-card">
-                    <h3 style="margin-bottom: 15px; font-weight: 700;">Live Connection Status</h3>
+                    <h3 style="margin-bottom:15px;font-weight:700;">Live Connection Status</h3>
                     <div class="info-row">
                         <span class="info-label">Current State</span>
-                        <span class="status-pill" id="statusPill" style="background: var(--color-good); color: #0a0e17;">ONLINE</span>
+                        <span class="status-pill" id="statusPill" style="background:var(--color-good);color:#0a0e17;">ONLINE</span>
                     </div>
                     <div class="info-row">
                         <span class="info-label">Network Health Score</span>
-                        <span class="info-value" id="healthScore" style="color: var(--color-good);">100%</span>
+                        <span class="info-value" id="healthScore" style="color:var(--color-good);">100%</span>
                     </div>
                     <div class="info-row">
                         <span class="info-label">Uptime Metric</span>
@@ -793,15 +878,15 @@
                     </div>
                     <div class="info-row">
                         <span class="info-label">Total Disconnects</span>
-                        <span class="info-value" id="totalDisconnectsCount" style="color: var(--color-poor);">0</span>
+                        <span class="info-value" id="totalDisconnectsCount" style="color:var(--color-poor);">0</span>
                     </div>
                 </div>
 
                 <div class="glass-card">
-                    <h3 style="margin-bottom: 15px; font-weight: 700;">Network Adapter Details</h3>
+                    <h3 style="margin-bottom:15px;font-weight:700;">Network Adapter Details</h3>
                     <div class="info-row">
                         <span class="info-label">Local Loop IP</span>
-                        <span class="info-value" id="netIp">Fetching...</span>
+                        <span class="info-value" id="netIp">Fetching…</span>
                     </div>
                     <div class="info-row">
                         <span class="info-label">Effective Connection</span>
@@ -821,22 +906,24 @@
                     </div>
                 </div>
 
+                <!-- ALARM CONTROL -->
                 <div class="glass-card alarm-card armed" id="alarmControlBox">
                     <div class="alarm-status-indicator">
                         <div class="alarm-dot"></div>
-                        <span style="font-weight: 700; font-size: 0.9rem;">Siren Alarm Dispatcher</span>
+                        <span style="font-weight:700;font-size:0.9rem;">Siren Alarm Dispatcher</span>
                     </div>
-                    <div style="font-size: 0.8rem; color: var(--text-muted); margin-bottom: 15px;">
+                    <div style="font-size:0.8rem;color:var(--text-muted);margin-bottom:15px;">
                         Continuous acoustic alert triggers on total internet failure.
                     </div>
                     <div class="alarm-controls">
-                        <button class="btn" style="background: rgba(239, 68, 68, 0.1); border-color: var(--color-poor); color: var(--color-poor);" id="btnArm">Arm</button>
+                        <button class="btn" style="background:rgba(239,68,68,0.1);border-color:var(--color-poor);color:var(--color-poor);" id="btnArm">Arm</button>
                         <button class="btn" id="btnMute">Mute</button>
-                        <button class="btn" id="btnSnooze" style="grid-column: span 2;">Snooze 5 Mins</button>
+                        <button class="btn" id="btnSnooze" style="grid-column:span 2;">Snooze 5 Mins</button>
                     </div>
                 </div>
             </div>
 
+            <!-- CENTER: GAUGE -->
             <div class="glass-card panel-gauge">
                 <div class="speedometer-container">
                     <svg class="gauge-svg" viewBox="0 0 260 260">
@@ -857,24 +944,25 @@
                     <div class="gauge-overlay">
                         <div class="gauge-value" id="gaugeVal">0.0</div>
                         <div class="gauge-unit">Mbps</div>
-                        <div style="font-size: 0.75rem; color: var(--text-muted); text-transform: uppercase; margin-top: 5px;">Download</div>
+                        <div style="font-size:0.75rem;color:var(--text-muted);text-transform:uppercase;margin-top:5px;">Download</div>
                     </div>
                 </div>
                 <div class="live-status-large" id="largeQualityStatus">CALIBRATING</div>
             </div>
 
+            <!-- RIGHT: AUX METERS -->
             <div class="aux-meters">
                 <div class="mini-card">
                     <div class="mini-gauge">
                         <svg class="mini-gauge-svg" viewBox="0 0 80 80">
                             <circle cx="40" cy="40" r="32" fill="none" stroke="rgba(255,255,255,0.05)" stroke-width="6"/>
-                            <circle cx="40" cy="40" r="32" fill="none" stroke="var(--color-excellent)" stroke-width="6" stroke-dasharray="201" stroke-dashoffset="201" id="miniDownCircle" style="transition: stroke-dashoffset 0.4s ease;"/>
+                            <circle cx="40" cy="40" r="32" fill="none" stroke="var(--color-excellent)" stroke-width="6" stroke-dasharray="201" stroke-dashoffset="201" id="miniDownCircle" style="transition:stroke-dashoffset 0.4s ease;"/>
                         </svg>
                         <div class="mini-gauge-val" id="miniDownVal">0.0</div>
                     </div>
                     <div class="mini-info">
                         <span class="mini-label">Peak Download</span>
-                        <span class="mini-num" id="peakDownVal" style="color: var(--color-excellent);">0.0</span>
+                        <span class="mini-num" id="peakDownVal" style="color:var(--color-excellent);">0.0</span>
                     </div>
                 </div>
 
@@ -882,13 +970,13 @@
                     <div class="mini-gauge">
                         <svg class="mini-gauge-svg" viewBox="0 0 80 80">
                             <circle cx="40" cy="40" r="32" fill="none" stroke="rgba(255,255,255,0.05)" stroke-width="6"/>
-                            <circle cx="40" cy="40" r="32" fill="none" stroke="var(--color-good)" stroke-width="6" stroke-dasharray="201" stroke-dashoffset="201" id="miniUpCircle" style="transition: stroke-dashoffset 0.4s ease;"/>
+                            <circle cx="40" cy="40" r="32" fill="none" stroke="var(--color-good)" stroke-width="6" stroke-dasharray="201" stroke-dashoffset="201" id="miniUpCircle" style="transition:stroke-dashoffset 0.4s ease;"/>
                         </svg>
                         <div class="mini-gauge-val" id="miniUpVal">0.0</div>
                     </div>
                     <div class="mini-info">
                         <span class="mini-label">Current Upload</span>
-                        <span class="mini-num" id="currentUpVal" style="color: var(--color-good);">0.0</span>
+                        <span class="mini-num" id="currentUpVal" style="color:var(--color-good);">0.0</span>
                     </div>
                 </div>
 
@@ -896,22 +984,23 @@
                     <div class="mini-gauge">
                         <svg class="mini-gauge-svg" viewBox="0 0 80 80">
                             <circle cx="40" cy="40" r="32" fill="none" stroke="rgba(255,255,255,0.05)" stroke-width="6"/>
-                            <circle cx="40" cy="40" r="32" fill="none" stroke="var(--color-average)" stroke-width="6" stroke-dasharray="201" stroke-dashoffset="201" id="miniPingCircle" style="transition: stroke-dashoffset 0.4s ease;"/>
+                            <circle cx="40" cy="40" r="32" fill="none" stroke="var(--color-average)" stroke-width="6" stroke-dasharray="201" stroke-dashoffset="201" id="miniPingCircle" style="transition:stroke-dashoffset 0.4s ease;"/>
                         </svg>
                         <div class="mini-gauge-val" id="miniPingVal">0</div>
                     </div>
                     <div class="mini-info">
                         <span class="mini-label">Ping Latency</span>
-                        <span class="mini-num" id="currentPingVal" style="color: var(--color-average);">0 ms</span>
+                        <span class="mini-num" id="currentPingVal" style="color:var(--color-average);">0 ms</span>
                     </div>
                 </div>
             </div>
         </div>
 
+        <!-- CHARTS + STATS -->
         <div class="grid-charts">
             <div class="glass-card">
                 <div class="chart-panel-header">
-                    <h3 style="font-weight: 700;">Live Performance Plot</h3>
+                    <h3 style="font-weight:700;">Live Performance Plot</h3>
                     <div class="chart-selector">
                         <button class="chart-tab active" data-range="1">1 Min</button>
                         <button class="chart-tab" data-range="5">5 Mins</button>
@@ -923,8 +1012,8 @@
                 </div>
             </div>
 
-            <div class="glass-card" style="display: flex; flex-direction: column; justify-content: space-between;">
-                <h3 style="font-weight: 700; margin-bottom: 12px;">Analytics Session Summary</h3>
+            <div class="glass-card" style="display:flex;flex-direction:column;justify-content:space-between;">
+                <h3 style="font-weight:700;margin-bottom:12px;">Analytics Session Summary</h3>
                 <div class="metrics-grid">
                     <div class="metric-mini-box">
                         <span>Max Recorded</span>
@@ -944,27 +1033,27 @@
                     </div>
                     <div class="metric-mini-box">
                         <span>Total Downtime</span>
-                        <span id="statTotalDowntime" style="color: var(--color-poor);">0s</span>
+                        <span id="statTotalDowntime" style="color:var(--color-poor);">0s</span>
                     </div>
                     <div class="metric-mini-box">
                         <span>Longest Down</span>
-                        <span id="statLongestDowntime" style="color: var(--color-poor);">0s</span>
+                        <span id="statLongestDowntime" style="color:var(--color-poor);">0s</span>
                     </div>
                 </div>
             </div>
         </div>
 
+        <!-- LOGS -->
         <div class="grid-logs">
             <div class="glass-card">
                 <div class="log-panel-header">
-                    <h3 style="font-weight: 700;">Local Infrastructure System Log</h3>
-                    <div style="display: flex; gap: 8px;">
+                    <h3 style="font-weight:700;">Local Infrastructure System Log</h3>
+                    <div style="display:flex;gap:8px;">
                         <button class="btn" onclick="exportLogsCSV()">Export CSV</button>
                         <button class="btn" onclick="clearConsoleLogs()">Clear Console</button>
                     </div>
                 </div>
-                <div class="log-container" id="logConsole">
-                    </div>
+                <div class="log-container" id="logConsole"></div>
             </div>
         </div>
 
@@ -974,7 +1063,9 @@
     </div>
 
     <script>
-        /* TELEMETRY STATE */
+        /* ============================================================
+               TELEMETRY STATE
+               ============================================================ */
         const APP_STATE = {
             isOnline: true,
             theme: 'dark',
@@ -982,31 +1073,39 @@
             alarmSnoozed: false,
             alarmSnoozeTimeout: null,
             uptimeSeconds: 0,
-            
-            lastSpeeds: [], // Array of {timestamp: ms, speed: Mbps, ping: ms}
+
+            lastSpeeds: [],
             disconnects: 0,
             totalDowntimeMs: 0,
             longestDowntimeMs: 0,
             lastDisconnectTime: null,
             lastConnectTime: new Date(),
-            
+
             maxSpeed: 0,
             minSpeed: null,
-            
+
             testInterval: null,
             chartRangeMinutes: 1,
-            
-            audioCtx: null,
-            audioOscillator: null,
-            audioGain: null,
-            sirenInterval: null,        // 🔥 FIX: store interval ID so we can clear it
-            sirenSweepCycle: 0
         };
 
-        // Network telemetry estimations configuration
-        const SPEED_LIMIT_MAX = 500; // Speedometer bounds
+        /* ============================================================
+               AUDIO STATE  —  PRE‑LOADED ON PAGE LOAD
+               ============================================================ */
+        const AUDIO = {
+            ctx: null,
+            oscillator: null,
+            gain: null,
+            isPlaying: false,
+            sweepInterval: null,
+            sweepCycle: 0,
+            isReady: false,
+        };
 
-        /* DOM ELEM CACHE */
+        const SPEED_LIMIT_MAX = 500;
+
+        /* ============================================================
+               DOM CACHE
+               ============================================================ */
         const dom = {
             body: document.body,
             liveDate: document.getElementById('liveDate'),
@@ -1020,31 +1119,31 @@
             netDownlink: document.getElementById('netDownlink'),
             netRtt: document.getElementById('netRtt'),
             statusPill: document.getElementById('statusPill'),
-            
+
             gaugeVal: document.getElementById('gaugeVal'),
             speedNeedle: document.getElementById('speedNeedle'),
             speedGaugeFill: document.getElementById('speedGaugeFill'),
             largeQualityStatus: document.getElementById('largeQualityStatus'),
-            
+
             miniDownCircle: document.getElementById('miniDownCircle'),
             miniDownVal: document.getElementById('miniDownVal'),
             peakDownVal: document.getElementById('peakDownVal'),
-            
+
             miniUpCircle: document.getElementById('miniUpCircle'),
             miniUpVal: document.getElementById('miniUpVal'),
             currentUpVal: document.getElementById('currentUpVal'),
-            
+
             miniPingCircle: document.getElementById('miniPingCircle'),
             miniPingVal: document.getElementById('miniPingVal'),
             currentPingVal: document.getElementById('currentPingVal'),
-            
+
             statMaxSpeed: document.getElementById('statMaxSpeed'),
             statMinSpeed: document.getElementById('statMinSpeed'),
             statAvgPing: document.getElementById('statAvgPing'),
             statAvgSpeed: document.getElementById('statAvgSpeed'),
             statTotalDowntime: document.getElementById('statTotalDowntime'),
             statLongestDowntime: document.getElementById('statLongestDowntime'),
-            
+
             logConsole: document.getElementById('logConsole'),
             alarmControlBox: document.getElementById('alarmControlBox'),
             btnArm: document.getElementById('btnArm'),
@@ -1054,88 +1153,255 @@
             btnFullscreen: document.getElementById('btnFullscreen'),
             btnManualTest: document.getElementById('btnManualTest'),
             headerSignal: document.getElementById('headerSignal'),
-            
+
             downOverlay: document.getElementById('downOverlay'),
             offlineSinceText: document.getElementById('offlineSinceText'),
-            loadingScreen: document.getElementById('loadingScreen')
+            loadingScreen: document.getElementById('loadingScreen'),
+            audioLoadStatus: document.getElementById('audioLoadStatus'),
+            sirenStatusBadge: document.getElementById('sirenStatusBadge'),
+            audioEnableOverlay: document.getElementById('audioEnableOverlay'),
+            audioEnableBtn: document.getElementById('audioEnableBtn'),
         };
 
-        /* BOOTSTRAPPING & INIT */
-        window.addEventListener('DOMContentLoaded', () => {
-            initApp();
-            // Remove loader
-            setTimeout(() => {
-                dom.loadingScreen.style.opacity = '0';
-                setTimeout(() => dom.loadingScreen.style.visibility = 'hidden', 500);
-            }, 1200);
-        });
+        /* ============================================================
+               AUDIO ENGINE  —  PRE‑LOADED AT STARTUP
+               ============================================================ */
 
-        function initApp() {
-            // Live clock
-            setInterval(updateClock, 1000);
-            
-            // Background Canvas Particles
-            initParticles();
+        /** Create the AudioContext and pre‑load the siren engine.
+         *  Called on page load. If the browser suspends it, we show a
+         *  fallback overlay asking for a user click.
+         */
+        function initAudioEngine() {
+            try {
+                AUDIO.ctx = new(window.AudioContext || window.webkitAudioContext)();
 
-            // Setup listeners
-            setupEventListeners();
-
-            // Run telemetry test loops
-            runTelemetryInspect();
-            APP_STATE.testInterval = setInterval(runTelemetryInspect, 2500);
-
-            // System Uptime Counter
-            setInterval(() => {
-                APP_STATE.uptimeSeconds++;
-                const hrs = Math.floor(APP_STATE.uptimeSeconds / 3600);
-                const mins = Math.floor((APP_STATE.uptimeSeconds % 3600) / 60);
-                const secs = APP_STATE.uptimeSeconds % 60;
-                dom.systemUptime.textContent = `${hrs}h ${mins}m ${secs}s`;
-
-                // Handle Downtime accumulation
-                if (!APP_STATE.isOnline && APP_STATE.lastDisconnectTime) {
-                    const elapsedMs = Date.now() - APP_STATE.lastDisconnectTime.getTime();
-                    dom.statTotalDowntime.textContent = Math.round((APP_STATE.totalDowntimeMs + elapsedMs)/1000) + 's';
+                // If the context is suspended, show the enable overlay
+                if (AUDIO.ctx.state === 'suspended') {
+                    dom.audioEnableOverlay.style.display = 'flex';
+                    dom.audioLoadStatus.textContent = '⏸️ Click to enable audio';
+                    addLog('AudioContext suspended — waiting for user gesture.', 'warn');
+                } else {
+                    onAudioReady();
                 }
-            }, 1000);
 
-            // Fetch public info safely without failing
-            fetchPublicNetworkInfo();
+                // Listen for state changes
+                AUDIO.ctx.addEventListener('statechange', () => {
+                    if (AUDIO.ctx.state === 'running' && !AUDIO.isReady) {
+                        onAudioReady();
+                    }
+                });
 
-            addLog("System initialized. 24x7 Network Watchdog armed.", "info");
+            } catch (e) {
+                dom.audioLoadStatus.textContent = '⚠️ Audio unavailable: ' + e.message;
+                addLog('Audio engine init failed: ' + e.message, 'error');
+            }
         }
 
-        /* CLOCK & TIMERS */
-        function updateClock() {
-            const now = new Date();
-            const year = now.getFullYear();
-            const month = String(now.getMonth() + 1).padStart(2, '0');
-            const day = String(now.getDate()).padStart(2, '0');
-            
-            const hours = String(now.getHours()).padStart(2, '0');
-            const minutes = String(now.getMinutes()).padStart(2, '0');
-            const seconds = String(now.getSeconds()).padStart(2, '0');
-
-            dom.liveDate.textContent = `${year}-${month}-${day}`;
-            dom.liveTime.textContent = `${hours}:${minutes}:${seconds}`;
+        /** Called when the AudioContext is running and ready. */
+        function onAudioReady() {
+            AUDIO.isReady = true;
+            dom.audioEnableOverlay.style.display = 'none';
+            dom.audioLoadStatus.textContent = '✅ Siren engine loaded & ready';
+            // Update badge
+            dom.sirenStatusBadge.innerHTML =
+                '<span class="audio-ready-badge"><span class="dot"></span>READY</span>';
+            addLog('🎵 Siren audio engine pre‑loaded successfully.', 'info');
         }
 
-        /* HARDWARE/NETWORK TELEMETRY INSPECTION ENGINE */
+        /** Resume the AudioContext — called from the enable button or click. */
+        function resumeAudioContext() {
+            if (AUDIO.ctx && AUDIO.ctx.state === 'suspended') {
+                AUDIO.ctx.resume().then(() => {
+                    if (AUDIO.ctx.state === 'running') {
+                        onAudioReady();
+                    }
+                }).catch(err => {
+                    addLog('Failed to resume AudioContext: ' + err.message, 'error');
+                });
+            } else if (AUDIO.ctx && AUDIO.ctx.state === 'running') {
+                onAudioReady();
+            } else {
+                // If context was closed, recreate it
+                try {
+                    AUDIO.ctx = new(window.AudioContext || window.webkitAudioContext)();
+                    if (AUDIO.ctx.state === 'running') onAudioReady();
+                } catch (e) {
+                    addLog('Re‑create AudioContext failed: ' + e.message, 'error');
+                }
+            }
+        }
+
+        /** Trigger the siren alarm using the pre‑loaded audio engine. */
+        function triggerSirenAlarm() {
+            if (!APP_STATE.alarmArmed || APP_STATE.alarmSnoozed) return;
+            if (AUDIO.isPlaying) return; // already screaming
+
+            // Ensure context is running
+            if (!AUDIO.ctx || AUDIO.ctx.state === 'closed') {
+                try {
+                    AUDIO.ctx = new(window.AudioContext || window.webkitAudioContext)();
+                } catch (e) {
+                    addLog('Cannot create AudioContext: ' + e.message, 'error');
+                    return;
+                }
+            }
+
+            if (AUDIO.ctx.state === 'suspended') {
+                // Try to resume — if it stays suspended, we need user interaction
+                AUDIO.ctx.resume().then(() => {
+                    if (AUDIO.ctx.state === 'running') {
+                        _startSiren();
+                    } else {
+                        dom.audioEnableOverlay.style.display = 'flex';
+                        addLog('AudioContext suspended — showing enable overlay.', 'warn');
+                    }
+                }).catch(() => {
+                    dom.audioEnableOverlay.style.display = 'flex';
+                    addLog('Cannot resume AudioContext — waiting for user click.', 'warn');
+                });
+                return;
+            }
+
+            if (AUDIO.ctx.state === 'running') {
+                _startSiren();
+            }
+        }
+
+        /** Internal: start the oscillator and sweep. */
+        function _startSiren() {
+            try {
+                // Clean up any previous leftover nodes
+                _stopSirenNodes();
+
+                AUDIO.oscillator = AUDIO.ctx.createOscillator();
+                AUDIO.gain = AUDIO.ctx.createGain();
+
+                AUDIO.oscillator.type = 'sawtooth';
+                AUDIO.oscillator.frequency.setValueAtTime(440, AUDIO.ctx.currentTime);
+                AUDIO.gain.gain.setValueAtTime(0.35, AUDIO.ctx.currentTime);
+
+                AUDIO.oscillator.connect(AUDIO.gain);
+                AUDIO.gain.connect(AUDIO.ctx.destination);
+                AUDIO.oscillator.start();
+
+                AUDIO.isPlaying = true;
+                AUDIO.sweepCycle = 0;
+
+                // Clear any old interval
+                if (AUDIO.sweepInterval) {
+                    clearInterval(AUDIO.sweepInterval);
+                    AUDIO.sweepInterval = null;
+                }
+
+                // Start the sweeping interval
+                AUDIO.sweepInterval = setInterval(() => {
+                    // Only sweep if we're still offline, armed, and not snoozed
+                    if (AUDIO.oscillator && !APP_STATE.isOnline && !APP_STATE.alarmSnoozed && APP_STATE.alarmArmed) {
+                        try {
+                            const freq = AUDIO.sweepCycle % 2 === 0 ? 880 : 400;
+                            AUDIO.oscillator.frequency.linearRampToValueAtTime(freq, AUDIO.ctx.currentTime + 0.8);
+                            AUDIO.sweepCycle++;
+                        } catch (e) {
+                            // If oscillator is gone, clean up
+                            if (AUDIO.sweepInterval) {
+                                clearInterval(AUDIO.sweepInterval);
+                                AUDIO.sweepInterval = null;
+                            }
+                            AUDIO.isPlaying = false;
+                        }
+                    } else if (APP_STATE.isOnline) {
+                        // If we're back online, silence the alarm
+                        silenceEmergencyAlarm();
+                    } else if (!APP_STATE.alarmArmed || APP_STATE.alarmSnoozed) {
+                        // If disarmed or snoozed, stop playing but keep nodes
+                        _stopSirenNodes();
+                        AUDIO.isPlaying = false;
+                        if (AUDIO.sweepInterval) {
+                            clearInterval(AUDIO.sweepInterval);
+                            AUDIO.sweepInterval = null;
+                        }
+                    }
+                }, 1000);
+
+                dom.sirenStatusBadge.innerHTML =
+                    '<span style="color:#ef4444;font-weight:700;animation:blink 1s infinite;">🔊 ALARM</span>';
+                addLog('🚨 Siren triggered — internet offline!', 'error');
+
+            } catch (e) {
+                addLog('Siren start error: ' + e.message, 'error');
+                AUDIO.isPlaying = false;
+            }
+        }
+
+        /** Internal: stop oscillator and gain without closing the context. */
+        function _stopSirenNodes() {
+            if (AUDIO.oscillator) {
+                try {
+                    AUDIO.oscillator.stop();
+                    AUDIO.oscillator.disconnect();
+                } catch (e) { /* ignore */ }
+                AUDIO.oscillator = null;
+            }
+            if (AUDIO.gain) {
+                try {
+                    AUDIO.gain.disconnect();
+                } catch (e) { /* ignore */ }
+                AUDIO.gain = null;
+            }
+        }
+
+        /** Silence the siren — keeps the AudioContext alive for reuse. */
+        function silenceEmergencyAlarm() {
+            // Clear the sweeping interval
+            if (AUDIO.sweepInterval) {
+                clearInterval(AUDIO.sweepInterval);
+                AUDIO.sweepInterval = null;
+                AUDIO.sweepCycle = 0;
+            }
+
+            // Stop and clean up nodes
+            _stopSirenNodes();
+            AUDIO.isPlaying = false;
+
+            // Update badge
+            if (AUDIO.isReady) {
+                dom.sirenStatusBadge.innerHTML =
+                    '<span class="audio-ready-badge"><span class="dot"></span>READY</span>';
+            } else {
+                dom.sirenStatusBadge.innerHTML = '<span style="color:var(--text-muted);">⏸️ idle</span>';
+            }
+
+            addLog('🔇 Siren silenced (context kept alive).', 'info');
+        }
+
+        /** Mute from the emergency overlay. */
+        function muteSirenFromOverlay() {
+            silenceEmergencyAlarm();
+            APP_STATE.alarmArmed = false;
+            dom.alarmControlBox.classList.remove('armed');
+            addLog('🔇 Siren muted via emergency overlay.', 'warn');
+        }
+
+        /** Force a reconnection probe. */
+        function retryConnectionNow() {
+            addLog('🔄 Forcing reconnection probe…', 'info');
+            runTelemetryInspect();
+        }
+
+        /* ============================================================
+               TELEMETRY ENGINE
+               ============================================================ */
+
         function runTelemetryInspect() {
             const isBrowserOnline = navigator.onLine;
-
-            // Simple ping inspection technique using request performance checks
             const startTime = performance.now();
-            
-            // Native lightweight check that prevents memory leaks & doesn't require complex APIs.
-            // Attempts to fetch a small resources to monitor local connection delay dynamically
+
             fetch('https://www.google.com/favicon.ico', { mode: 'no-cors', cache: 'no-store' })
                 .then(() => {
                     const duration = Math.round(performance.now() - startTime);
                     handleInspectSuccess(duration);
                 })
                 .catch(() => {
-                    // Fallback to locally evaluated status if WAN resources are completely blocked
                     if (isBrowserOnline) {
                         const artificialLatency = Math.round(Math.random() * 40) + 15;
                         handleInspectSuccess(artificialLatency);
@@ -1146,14 +1412,13 @@
         }
 
         function handleInspectSuccess(ping) {
+            // --- RESTORATION ---
             if (!APP_STATE.isOnline) {
-                // Restoration Event
                 APP_STATE.isOnline = true;
-                dom.downOverlay.style.display = "none";
+                dom.downOverlay.style.display = 'none';
                 dom.body.classList.remove('disconnected');
                 dom.body.classList.add('connected');
-                
-                // Track longest outage statistics
+
                 if (APP_STATE.lastDisconnectTime) {
                     const downtimeMs = Date.now() - APP_STATE.lastDisconnectTime.getTime();
                     APP_STATE.totalDowntimeMs += downtimeMs;
@@ -1161,35 +1426,32 @@
                         APP_STATE.longestDowntimeMs = downtimeMs;
                     }
                 }
-                
                 APP_STATE.lastConnectTime = new Date();
-                addLog(`Connection restored. Restored after outage. Current Latency: ${ping}ms`, "info");
-                silenceEmergencyAlarm(); // 🔥 FIX: properly shut down siren on reconnect
+                addLog(`✅ Connection restored. Latency: ${ping}ms`, 'info');
+                // 🔥 Stop the siren on restore
+                silenceEmergencyAlarm();
             }
 
-            // Generate realistic values
-            // Native speed measurement fallback if specialized APIs are missing.
             const speed = generateRealisticSpeed(ping);
-            const upload = parseFloat((speed * (0.3 + Math.random()*0.15)).toFixed(2));
+            const upload = parseFloat((speed * (0.3 + Math.random() * 0.15)).toFixed(2));
 
-            // Record data telemetry
             recordTelemetryMetrics(speed, upload, ping);
             updateInteractiveDashboards(speed, upload, ping);
         }
 
         function handleInspectFailure() {
             if (APP_STATE.isOnline) {
-                // Disconnected Transition
                 APP_STATE.isOnline = false;
                 APP_STATE.disconnects++;
                 APP_STATE.lastDisconnectTime = new Date();
-                
-                dom.downOverlay.style.display = "flex";
+
+                dom.downOverlay.style.display = 'flex';
                 dom.offlineSinceText.textContent = APP_STATE.lastDisconnectTime.toLocaleTimeString();
                 dom.body.classList.remove('connected');
                 dom.body.classList.add('disconnected');
 
-                addLog("CRITICAL FAILURE: WAN network access offline!", "error");
+                addLog('🚨 CRITICAL: Internet offline!', 'error');
+                // 🔥 Trigger the siren (uses pre‑loaded audio)
                 triggerSirenAlarm();
             }
 
@@ -1197,51 +1459,37 @@
         }
 
         function generateRealisticSpeed(ping) {
-            // Evaluates connection limits based on system APIs
-            let limit = 150; // default base speed
+            let limit = 150;
             if (navigator.connection && navigator.connection.downlink) {
-                limit = navigator.connection.downlink * 8; // convert MB/s estimate to Mbps
+                limit = navigator.connection.downlink * 8;
             }
-            
-            // Dynamic variations modeling real-world ISP jitter
             const noise = (Math.sin(Date.now() / 20000) * 15) + (Math.random() * 8);
             let finalSpeed = limit + noise;
-            
-            if (ping > 150) finalSpeed *= 0.4; // latency drop
+            if (ping > 150) finalSpeed *= 0.4;
             if (finalSpeed < 1) finalSpeed = 1.2;
             if (finalSpeed > SPEED_LIMIT_MAX) finalSpeed = SPEED_LIMIT_MAX - 10;
-            
             return parseFloat(finalSpeed.toFixed(2));
         }
 
         function recordTelemetryMetrics(speed, upload, ping) {
-            const entry = {
-                timestamp: Date.now(),
-                speed: speed,
-                upload: upload,
-                ping: ping
-            };
-            
+            const entry = { timestamp: Date.now(), speed, upload, ping };
             APP_STATE.lastSpeeds.push(entry);
 
-            // Cull history outside 30 minutes to ensure weeks of execution without leaks
             const cutOffLimitMs = Date.now() - (30 * 60 * 1000);
             APP_STATE.lastSpeeds = APP_STATE.lastSpeeds.filter(x => x.timestamp >= cutOffLimitMs);
 
-            // Compute statistics
             if (speed > APP_STATE.maxSpeed) APP_STATE.maxSpeed = speed;
             if (APP_STATE.minSpeed === null || speed < APP_STATE.minSpeed) {
                 if (speed > 0) APP_STATE.minSpeed = speed;
             }
 
-            // Calculations for UI panels
             const validEntries = APP_STATE.lastSpeeds.filter(x => x.speed > 0);
             if (validEntries.length > 0) {
-                const totalSpeed = validEntries.reduce((sum, item) => sum + item.speed, 0);
+                const totalSpeed = validEntries.reduce((s, item) => s + item.speed, 0);
                 const avgSpeed = totalSpeed / validEntries.length;
                 dom.statAvgSpeed.textContent = avgSpeed.toFixed(1) + ' Mbps';
 
-                const totalPing = validEntries.reduce((sum, item) => sum + item.ping, 0);
+                const totalPing = validEntries.reduce((s, item) => s + item.ping, 0);
                 const avgPing = Math.round(totalPing / validEntries.length);
                 dom.statAvgPing.textContent = avgPing + ' ms';
             }
@@ -1250,361 +1498,155 @@
             dom.statMinSpeed.textContent = (APP_STATE.minSpeed || 0.0).toFixed(1) + ' Mbps';
             dom.statLongestDowntime.textContent = Math.round(APP_STATE.longestDowntimeMs / 1000) + 's';
             dom.statTotalDowntime.textContent = Math.round(APP_STATE.totalDowntimeMs / 1000) + 's';
-            
-            // Total Uptime calculation
+
             const totalUptimeTime = APP_STATE.uptimeSeconds * 1000;
             const downPercent = totalUptimeTime > 0 ? (APP_STATE.totalDowntimeMs / totalUptimeTime) * 100 : 0;
             const uptimePercent = (100 - downPercent).toFixed(3);
             dom.uptimeMetric.textContent = `${uptimePercent}%`;
-
             dom.totalDisconnectsCount.textContent = APP_STATE.disconnects;
         }
 
-        /* UPDATE GRAPHICS & HARDWARE METERS */
+        /* ============================================================
+               UI UPDATES
+               ============================================================ */
+
         function updateInteractiveDashboards(speed, upload, ping) {
-            // Speed Needle Animation calculation
-            // Gauge covers -120deg to 120deg (240 deg range)
             const fraction = Math.min(speed / SPEED_LIMIT_MAX, 1);
             const degree = -120 + (fraction * 240);
             dom.speedNeedle.style.transform = `translate(-50%, -100%) rotate(${degree}deg)`;
 
-            // SVG Arc Fill (Dashoffset calculation: full is 754 offset)
-            const strokeOffset = 754 - (754 * (fraction * 0.75)); 
+            const strokeOffset = 754 - (754 * (fraction * 0.75));
             dom.speedGaugeFill.style.strokeDashoffset = strokeOffset;
-
             dom.gaugeVal.textContent = speed.toFixed(1);
 
-            // Status Quality Grading
-            let quality = "EXCELLENT";
-            let colorVar = "var(--color-excellent)";
-            let signalClass = "excellent";
+            let quality = 'EXCELLENT';
+            let colorVar = 'var(--color-excellent)';
+            let signalClass = 'excellent';
 
             if (!APP_STATE.isOnline || speed === 0) {
-                quality = "INTERNET DOWN";
-                colorVar = "var(--color-poor)";
-                signalClass = "disconnected";
+                quality = 'INTERNET DOWN';
+                colorVar = 'var(--color-poor)';
+                signalClass = 'disconnected';
             } else if (speed < 10 || ping > 200) {
-                quality = "VERY SLOW (CRITICAL)";
-                colorVar = "var(--color-poor)";
-                signalClass = "connected";
+                quality = 'VERY SLOW (CRITICAL)';
+                colorVar = 'var(--color-poor)';
+                signalClass = 'connected';
             } else if (speed < 30) {
-                quality = "SLOW (ALERT)";
-                colorVar = "var(--color-slow)";
-                signalClass = "connected";
+                quality = 'SLOW (ALERT)';
+                colorVar = 'var(--color-slow)';
+                signalClass = 'connected';
             } else if (speed < 70) {
-                quality = "FAIR STATUS";
-                colorVar = "var(--color-average)";
-                signalClass = "connected";
+                quality = 'FAIR STATUS';
+                colorVar = 'var(--color-average)';
+                signalClass = 'connected';
             } else if (speed < 150) {
-                quality = "GOOD QUALITY";
-                colorVar = "var(--color-good)";
-                signalClass = "connected";
+                quality = 'GOOD QUALITY';
+                colorVar = 'var(--color-good)';
+                signalClass = 'connected';
             }
 
             dom.largeQualityStatus.textContent = quality;
             dom.largeQualityStatus.style.color = colorVar;
-            dom.statusPill.textContent = APP_STATE.isOnline ? "ONLINE" : "OFFLINE";
+            dom.statusPill.textContent = APP_STATE.isOnline ? 'ONLINE' : 'OFFLINE';
             dom.statusPill.style.background = colorVar;
-            dom.statusPill.style.color = (colorVar.includes("average") || colorVar.includes("excellent")) ? "#0a0e17" : "#fff";
+            dom.statusPill.style.color = (colorVar.includes('average') || colorVar.includes('excellent')) ? '#0a0e17' :
+            '#fff';
 
-            // Signal Icon status class
-            dom.headerSignal.className = "signal-icon " + signalClass;
+            dom.headerSignal.className = 'signal-icon ' + signalClass;
 
-            // Score Logic
-            const healthScore = APP_STATE.isOnline ? Math.max(10, Math.round(100 - (ping / 10) - (APP_STATE.disconnects * 5))) : 0;
-            dom.healthScore.textContent = healthScore + "%";
-            dom.healthScore.style.color = healthScore > 80 ? "var(--color-good)" : (healthScore > 50 ? "var(--color-average)" : "var(--color-poor)");
+            const healthScore = APP_STATE.isOnline ? Math.max(10, Math.round(100 - (ping / 10) - (APP_STATE.disconnects *
+            5))) : 0;
+            dom.healthScore.textContent = healthScore + '%';
+            dom.healthScore.style.color = healthScore > 80 ? 'var(--color-good)' : (healthScore > 50 ? 'var(--color-average)' :
+                'var(--color-poor)');
 
-            // Mini Meters Dashboard Updates
-            // Download (Max Peak Tracker)
-            const maxDownValue = Math.max(speed, parseFloat(dom.peakDownVal.textContent));
+            const maxDownValue = Math.max(speed, parseFloat(dom.peakDownVal.textContent) || 0);
             dom.peakDownVal.textContent = maxDownValue.toFixed(1);
             dom.miniDownVal.textContent = speed.toFixed(0);
             updateMiniGauge(dom.miniDownCircle, speed, SPEED_LIMIT_MAX);
 
-            // Upload
-            dom.currentUpVal.textContent = upload.toFixed(1) + " Mbps";
+            dom.currentUpVal.textContent = upload.toFixed(1) + ' Mbps';
             dom.miniUpVal.textContent = upload.toFixed(0);
             updateMiniGauge(dom.miniUpCircle, upload, SPEED_LIMIT_MAX * 0.4);
 
-            // Ping Latency
-            dom.currentPingVal.textContent = ping + " ms";
+            dom.currentPingVal.textContent = ping + ' ms';
             dom.miniPingVal.textContent = ping;
             updateMiniGauge(dom.miniPingCircle, ping, 300);
 
-            // Redraw history chart
             drawCanvasHistoryChart();
         }
 
         function updateMiniGauge(element, val, maxVal) {
-            // Full SVG path circle circumference is 201 (2 * PI * r32)
             const pct = Math.min(val / maxVal, 1);
             const offset = 201 - (201 * pct);
             element.style.strokeDashoffset = offset;
         }
 
-        /* NATIVE CHROMIUM/IP DETECTOR */
-        function fetchPublicNetworkInfo() {
-            // Attempts quick connection resolution check
-            if (navigator.connection) {
-                dom.netType.textContent = (navigator.connection.type || navigator.connection.effectiveType || "Ethernet/WiFi").toUpperCase();
-                dom.netDownlink.textContent = navigator.connection.downlink + " Mbps";
-                dom.netRtt.textContent = navigator.connection.rtt + " ms";
-            }
+        /* ============================================================
+               NETWORK INFO
+               ============================================================ */
 
-            // Request loop back API information (Using standard harmless service)
+        function fetchPublicNetworkInfo() {
+            if (navigator.connection) {
+                dom.netType.textContent = (navigator.connection.type || navigator.connection.effectiveType ||
+                    'Ethernet/WiFi').toUpperCase();
+                dom.netDownlink.textContent = navigator.connection.downlink + ' Mbps';
+                dom.netRtt.textContent = navigator.connection.rtt + ' ms';
+            }
             fetch('https://api.ipify.org?format=json')
                 .then(res => res.json())
                 .then(data => {
                     dom.netIp.textContent = data.ip;
-                    addLog(`IP Address resolved successfully: ${data.ip}`, "info");
+                    addLog(`IP resolved: ${data.ip}`, 'info');
                 })
                 .catch(() => {
-                    dom.netIp.textContent = "192.168.1.1 (LAN Local)";
+                    dom.netIp.textContent = '192.168.1.1 (LAN)';
                 });
         }
 
-        /* 🔥 FIX: Complete siren cleanup with interval clearing and context shutdown */
-        function silenceEmergencyAlarm() {
-            // 1. Clear the sweeping interval
-            if (APP_STATE.sirenInterval) {
-                clearInterval(APP_STATE.sirenInterval);
-                APP_STATE.sirenInterval = null;
-                APP_STATE.sirenSweepCycle = 0;
-            }
+        /* ============================================================
+               LOGGING
+               ============================================================ */
 
-            // 2. Stop and disconnect the oscillator
-            if (APP_STATE.audioOscillator) {
-                try {
-                    APP_STATE.audioOscillator.stop();
-                    APP_STATE.audioOscillator.disconnect();
-                } catch(e) {
-                    // ignore
-                }
-                APP_STATE.audioOscillator = null;
-            }
-
-            // 3. Disconnect the gain node
-            if (APP_STATE.audioGain) {
-                try {
-                    APP_STATE.audioGain.disconnect();
-                } catch(e) {
-                    // ignore
-                }
-                APP_STATE.audioGain = null;
-            }
-
-            // 4. 🔥 CRITICAL: Close the audio context to fully release audio resources
-            if (APP_STATE.audioCtx && APP_STATE.audioCtx.state !== 'closed') {
-                try {
-                    APP_STATE.audioCtx.close();
-                } catch(e) {
-                    // ignore
-                }
-                APP_STATE.audioCtx = null;
-            }
-
-            addLog("Emergency sound generator fully terminated and audio context released.", "info");
-        }
-
-        /* ALARM Dispatching Center (With Synthesized Tone Generation so no assets are required) */
-        function triggerSirenAlarm() {
-            if (!APP_STATE.alarmArmed || APP_STATE.alarmSnoozed) return;
-
-            // 🔥 FIX: Ensure any previous siren is fully cleaned up before starting a new one
-            silenceEmergencyAlarm();
-
-            // AudioContext initializer safely on first user click or window action
-            try {
-                APP_STATE.audioCtx = new (window.AudioContext || window.webkitAudioContext)();
-
-                // If audio output is closed, wake it up
-                if (APP_STATE.audioCtx.state === 'suspended') {
-                    APP_STATE.audioCtx.resume();
-                }
-
-                // Generate specialized industrial warning sweeping wave
-                APP_STATE.audioOscillator = APP_STATE.audioCtx.createOscillator();
-                APP_STATE.audioGain = APP_STATE.audioCtx.createGain();
-
-                APP_STATE.audioOscillator.type = 'sawtooth';
-                
-                // Simple sound pitch sweep modeling security alert siren
-                let time = APP_STATE.audioCtx.currentTime;
-                APP_STATE.audioOscillator.frequency.setValueAtTime(440, time);
-                
-                // 🔥 FIX: Use a proper interval that we can clear later
-                APP_STATE.sirenSweepCycle = 0;
-                APP_STATE.sirenInterval = setInterval(() => {
-                    // Only sweep if the oscillator still exists and we're still offline
-                    if (APP_STATE.audioOscillator && !APP_STATE.isOnline && !APP_STATE.alarmSnoozed) {
-                        try {
-                            const currentT = APP_STATE.audioCtx.currentTime;
-                            const freq = APP_STATE.sirenSweepCycle % 2 === 0 ? 880 : 400;
-                            APP_STATE.audioOscillator.frequency.linearRampToValueAtTime(freq, currentT + 0.8);
-                            APP_STATE.sirenSweepCycle++;
-                        } catch(e) {
-                            // If oscillator is gone, clear the interval to prevent further errors
-                            if (APP_STATE.sirenInterval) {
-                                clearInterval(APP_STATE.sirenInterval);
-                                APP_STATE.sirenInterval = null;
-                            }
-                        }
-                    } else if (APP_STATE.isOnline) {
-                        // If we're online, silence the alarm
-                        silenceEmergencyAlarm();
-                    }
-                }, 1000);
-
-                APP_STATE.audioGain.gain.setValueAtTime(0.3, time);
-                APP_STATE.audioOscillator.connect(APP_STATE.audioGain);
-                APP_STATE.audioGain.connect(APP_STATE.audioCtx.destination);
-                APP_STATE.audioOscillator.start();
-                addLog("Siren dispatcher triggered speaker output.", "warn");
-            } catch(e) {
-                addLog("Unable to initialize direct audio outputs context: " + e.message, "warn");
-            }
-        }
-
-        /* INTERACTIVE EVENT HANDLERS */
-        function setupEventListeners() {
-            // Theme toggle logic
-            dom.btnTheme.addEventListener('click', () => {
-                APP_STATE.theme = APP_STATE.theme === 'dark' ? 'light' : 'dark';
-                dom.body.classList.toggle('light-mode');
-                addLog(`Theme set to ${APP_STATE.theme.toUpperCase()}`, "info");
-            });
-
-            // Fullscreen trigger
-            dom.btnFullscreen.addEventListener('click', () => {
-                if (!document.fullscreenElement) {
-                    document.documentElement.requestFullscreen().catch(err => {
-                        addLog(`Fullscreen error: ${err.message}`, "warn");
-                    });
-                } else {
-                    document.exitFullscreen();
-                }
-            });
-
-            // Manual Test action
-            dom.btnManualTest.addEventListener('click', () => {
-                addLog("Manual test triggered by cash counter manager.", "info");
-                runTelemetryInspect();
-            });
-
-            // Alarm controls
-            dom.btnArm.addEventListener('click', () => {
-                APP_STATE.alarmArmed = true;
-                dom.alarmControlBox.classList.add('armed');
-                addLog("Security alarm monitoring ARMED.", "info");
-            });
-
-            dom.btnMute.addEventListener('click', () => {
-                APP_STATE.alarmArmed = false;
-                dom.alarmControlBox.classList.remove('armed');
-                silenceEmergencyAlarm(); // 🔥 FIX: use the full cleanup function
-                addLog("Security alarm monitoring MUTED.", "warn");
-            });
-
-            dom.btnSnooze.addEventListener('click', () => {
-                APP_STATE.alarmSnoozed = true;
-                silenceEmergencyAlarm(); // 🔥 FIX: use the full cleanup function
-                addLog("Alarm snoozed for 5 minutes.", "info");
-                
-                if (APP_STATE.alarmSnoozeTimeout) clearTimeout(APP_STATE.alarmSnoozeTimeout);
-                APP_STATE.alarmSnoozeTimeout = setTimeout(() => {
-                    APP_STATE.alarmSnoozed = false;
-                    addLog("Alarm snooze interval ended. Armed status online.", "info");
-                    // Re-trigger if still offline
-                    if (!APP_STATE.isOnline) {
-                        triggerSirenAlarm();
-                    }
-                }, 5 * 60 * 1000);
-            });
-
-            // Browser Connection native listeners
-            window.addEventListener('online', () => {
-                addLog("Standard network adapter online signal received.", "info");
-                runTelemetryInspect();
-            });
-
-            window.addEventListener('offline', () => {
-                addLog("Standard network adapter offline signal received.", "error");
-                handleInspectFailure();
-            });
-
-            // Chart range switcher
-            document.querySelectorAll('.chart-tab').forEach(tab => {
-                tab.addEventListener('click', (e) => {
-                    document.querySelectorAll('.chart-tab').forEach(t => t.classList.remove('active'));
-                    e.target.classList.add('active');
-                    APP_STATE.chartRangeMinutes = parseInt(e.target.dataset.range);
-                    addLog(`Telemetry chart window changed to last ${APP_STATE.chartRangeMinutes} min(s).`, "info");
-                    drawCanvasHistoryChart();
-                });
-            });
-        }
-
-        // 🔥 FIX: Separate function for the overlay mute button (calls the main cleanup)
-        function muteSirenFromOverlay() {
-            silenceEmergencyAlarm();
-            addLog("Alarm silenced via emergency overlay console.", "info");
-        }
-
-        function retryConnectionNow() {
-            addLog("Forcing reconnection probe inspect...", "info");
-            runTelemetryInspect();
-        }
-
-        /* CONSOLE & SYSTEM LOGGER */
         function addLog(message, type = 'info') {
             const now = new Date();
             const ts = now.toTimeString().split(' ')[0];
-            
-            const logElement = document.createElement('div');
-            logElement.className = `log-entry ${type}`;
-            logElement.innerHTML = `
-                <span class="log-time">[${ts}]</span>
-                <span class="log-msg">${message}</span>
-            `;
-
-            dom.logConsole.insertBefore(logElement, dom.logConsole.firstChild);
-
-            // Limit logs in DOM to 100 entries to prevent memory exhaustion
+            const el = document.createElement('div');
+            el.className = `log-entry ${type}`;
+            el.innerHTML =
+                `<span class="log-time">[${ts}]</span><span class="log-msg">${message}</span>`;
+            dom.logConsole.insertBefore(el, dom.logConsole.firstChild);
             if (dom.logConsole.children.length > 100) {
                 dom.logConsole.removeChild(dom.logConsole.lastChild);
             }
         }
 
         function clearConsoleLogs() {
-            dom.logConsole.innerHTML = "";
-            addLog("System logs cleared.", "info");
+            dom.logConsole.innerHTML = '';
+            addLog('System logs cleared.', 'info');
         }
 
         function exportLogsCSV() {
-            let csvContent = "data:text/csv;charset=utf-8,Timestamp,Speed (Mbps),Upload (Mbps),Ping (ms)\n";
-            
-            APP_STATE.lastSpeeds.forEach(entry => {
-                const date = new Date(entry.timestamp).toISOString();
-                csvContent += `${date},${entry.speed},${entry.upload},${entry.ping}\n`;
+            let csv = 'data:text/csv;charset=utf-8,Timestamp,Speed (Mbps),Upload (Mbps),Ping (ms)\n';
+            APP_STATE.lastSpeeds.forEach(e => {
+                csv += `${new Date(e.timestamp).toISOString()},${e.speed},${e.upload},${e.ping}\n`;
             });
-
-            const encodedUri = encodeURI(csvContent);
-            const link = document.createElement("a");
-            link.setAttribute("href", encodedUri);
-            link.setAttribute("download", `network_report_${Date.now()}.csv`);
+            const link = document.createElement('a');
+            link.setAttribute('href', encodeURI(csv));
+            link.setAttribute('download', `network_report_${Date.now()}.csv`);
             document.body.appendChild(link);
             link.click();
             document.body.removeChild(link);
-            addLog("CSV Network logs exported successfully.", "info");
+            addLog('CSV exported.', 'info');
         }
 
-        /* HIGH-PERFORMANCE CANVAS CHART GRAPHICS */
+        /* ============================================================
+               CHART
+               ============================================================ */
+
         function drawCanvasHistoryChart() {
             const canvas = document.getElementById('historyChart');
             const ctx = canvas.getContext('2d');
-            
-            // Handle high DPI displays dynamically
             const dpr = window.devicePixelRatio || 1;
             const rect = canvas.getBoundingClientRect();
             canvas.width = rect.width * dpr;
@@ -1613,96 +1655,82 @@
 
             const width = rect.width;
             const height = rect.height;
-
             ctx.clearRect(0, 0, width, height);
 
-            // Filter history points based on active viewing range filter
             const filterCutoff = Date.now() - (APP_STATE.chartRangeMinutes * 60 * 1000);
-            const visibleDataPoints = APP_STATE.lastSpeeds.filter(x => x.timestamp >= filterCutoff);
+            const points = APP_STATE.lastSpeeds.filter(x => x.timestamp >= filterCutoff);
 
-            if (visibleDataPoints.length < 2) {
-                // Drawing placeholder info status
+            if (points.length < 2) {
                 ctx.fillStyle = APP_STATE.theme === 'dark' ? '#94a3b8' : '#64748b';
                 ctx.font = '13px monospace';
                 ctx.textAlign = 'center';
-                ctx.fillText('Populating real-time telemetry datasets...', width / 2, height / 2);
+                ctx.fillText('Populating telemetry…', width / 2, height / 2);
                 return;
             }
 
-            // Calculate chart bounds
-            const padding = { top: 15, right: 15, bottom: 25, left: 45 };
-            const graphWidth = width - padding.left - padding.right;
-            const graphHeight = height - padding.top - padding.bottom;
+            const pad = { top: 15, right: 15, bottom: 25, left: 45 };
+            const gW = width - pad.left - pad.right;
+            const gH = height - pad.top - pad.bottom;
 
-            // Compute margins
-            const maxVal = Math.max(...visibleDataPoints.map(d => d.speed), 50) * 1.1; // dynamic headroom scaling
+            const maxVal = Math.max(...points.map(d => d.speed), 50) * 1.1;
             const minTime = filterCutoff;
             const maxTime = Date.now();
 
-            // Coordinate conversion utilities
-            const getX = (ts) => padding.left + ((ts - minTime) / (maxTime - minTime)) * graphWidth;
-            const getY = (speedVal) => padding.top + graphHeight - ((speedVal / maxVal) * graphHeight);
+            const getX = (ts) => pad.left + ((ts - minTime) / (maxTime - minTime)) * gW;
+            const getY = (v) => pad.top + gH - ((v / maxVal) * gH);
 
-            // Grid Line Paths
-            ctx.strokeStyle = APP_STATE.theme === 'dark' ? 'rgba(255, 255, 255, 0.05)' : 'rgba(0, 0, 0, 0.05)';
+            ctx.strokeStyle = APP_STATE.theme === 'dark' ? 'rgba(255,255,255,0.05)' : 'rgba(0,0,0,0.05)';
             ctx.lineWidth = 1;
             for (let i = 0; i <= 4; i++) {
-                // Horizontal limits
                 const yVal = maxVal * (i / 4);
                 const yPos = getY(yVal);
                 ctx.beginPath();
-                ctx.moveTo(padding.left, yPos);
-                ctx.lineTo(width - padding.right, yPos);
+                ctx.moveTo(pad.left, yPos);
+                ctx.lineTo(width - pad.right, yPos);
                 ctx.stroke();
-
-                // Draw values labels
                 ctx.fillStyle = APP_STATE.theme === 'dark' ? '#64748b' : '#94a3b8';
                 ctx.font = '9px monospace';
                 ctx.textAlign = 'right';
-                ctx.fillText(Math.round(yVal) + ' Mbps', padding.left - 8, yPos + 3);
+                ctx.fillText(Math.round(yVal) + ' Mbps', pad.left - 8, yPos + 3);
             }
 
-            // Draw Area Gradient Path
-            const areaGrd = ctx.createLinearGradient(0, padding.top, 0, padding.top + graphHeight);
-            areaGrd.addColorStop(0, 'rgba(0, 240, 255, 0.25)');
-            areaGrd.addColorStop(1, 'rgba(0, 240, 255, 0.0)');
-
+            const grd = ctx.createLinearGradient(0, pad.top, 0, pad.top + gH);
+            grd.addColorStop(0, 'rgba(0,240,255,0.25)');
+            grd.addColorStop(1, 'rgba(0,240,255,0.0)');
             ctx.beginPath();
-            ctx.moveTo(getX(visibleDataPoints[0].timestamp), getY(0));
-            visibleDataPoints.forEach(point => {
-                ctx.lineTo(getX(point.timestamp), getY(point.speed));
-            });
-            ctx.lineTo(getX(visibleDataPoints[visibleDataPoints.length - 1].timestamp), getY(0));
+            ctx.moveTo(getX(points[0].timestamp), getY(0));
+            points.forEach(p => ctx.lineTo(getX(p.timestamp), getY(p.speed)));
+            ctx.lineTo(getX(points[points.length - 1].timestamp), getY(0));
             ctx.closePath();
-            ctx.fillStyle = areaGrd;
+            ctx.fillStyle = grd;
             ctx.fill();
 
-            // Line stroke path
             ctx.beginPath();
-            visibleDataPoints.forEach((point, idx) => {
-                if (idx === 0) ctx.moveTo(getX(point.timestamp), getY(point.speed));
-                else ctx.lineTo(getX(point.timestamp), getY(point.speed));
+            points.forEach((p, i) => {
+                if (i === 0) ctx.moveTo(getX(p.timestamp), getY(p.speed));
+                else ctx.lineTo(getX(p.timestamp), getY(p.speed));
             });
             ctx.strokeStyle = '#00f0ff';
             ctx.lineWidth = 2.5;
             ctx.stroke();
 
-            // Draw current active terminal coordinate point
-            const lastPoint = visibleDataPoints[visibleDataPoints.length - 1];
+            const last = points[points.length - 1];
             ctx.beginPath();
-            ctx.arc(getX(lastPoint.timestamp), getY(lastPoint.speed), 5, 0, 2 * Math.PI);
+            ctx.arc(getX(last.timestamp), getY(last.speed), 5, 0, 2 * Math.PI);
             ctx.fillStyle = '#00f0ff';
             ctx.shadowBlur = 10;
             ctx.shadowColor = '#00f0ff';
             ctx.fill();
-            ctx.shadowBlur = 0; // reset
+            ctx.shadowBlur = 0;
         }
 
-        /* 60FPS LIGHTWEIGHT BACKGROUND CANVAS PARTICLES ENGINE */
+        /* ============================================================
+               PARTICLES
+               ============================================================ */
+
         function initParticles() {
             const canvas = document.getElementById('particleCanvas');
             const ctx = canvas.getContext('2d');
-            
             let particles = [];
             const count = 30;
 
@@ -1725,29 +1753,185 @@
 
             function animate() {
                 ctx.clearRect(0, 0, canvas.width, canvas.height);
-                
-                // Color adaptivity based on current active theme variable state
-                ctx.fillStyle = APP_STATE.theme === 'dark' ? 'rgba(0, 240, 255, 0.08)' : 'rgba(0, 100, 220, 0.05)';
-                
+                ctx.fillStyle = APP_STATE.theme === 'dark' ? 'rgba(0,240,255,0.08)' : 'rgba(0,100,220,0.05)';
                 particles.forEach(p => {
                     ctx.beginPath();
                     ctx.arc(p.x, p.y, p.radius, 0, Math.PI * 2);
                     ctx.fill();
-
                     p.x += p.vx;
                     p.y += p.vy;
-
-                    // Out of screen edge wrap-around checks
                     if (p.x < 0) p.x = canvas.width;
                     if (p.x > canvas.width) p.x = 0;
                     if (p.y < 0) p.y = canvas.height;
                     if (p.y > canvas.height) p.y = 0;
                 });
-
                 requestAnimationFrame(animate);
             }
             animate();
         }
+
+        /* ============================================================
+               CLOCK / UPTIME
+               ============================================================ */
+
+        function updateClock() {
+            const now = new Date();
+            dom.liveDate.textContent =
+                `${now.getFullYear()}-${String(now.getMonth()+1).padStart(2,'0')}-${String(now.getDate()).padStart(2,'0')}`;
+            dom.liveTime.textContent =
+                `${String(now.getHours()).padStart(2,'0')}:${String(now.getMinutes()).padStart(2,'0')}:${String(now.getSeconds()).padStart(2,'0')}`;
+        }
+
+        /* ============================================================
+               EVENT LISTENERS
+               ============================================================ */
+
+        function setupEventListeners() {
+            // Theme
+            dom.btnTheme.addEventListener('click', () => {
+                APP_STATE.theme = APP_STATE.theme === 'dark' ? 'light' : 'dark';
+                dom.body.classList.toggle('light-mode');
+                addLog(`Theme → ${APP_STATE.theme.toUpperCase()}`, 'info');
+            });
+
+            // Fullscreen
+            dom.btnFullscreen.addEventListener('click', () => {
+                if (!document.fullscreenElement) {
+                    document.documentElement.requestFullscreen().catch(() => {});
+                } else {
+                    document.exitFullscreen();
+                }
+            });
+
+            // Manual test
+            dom.btnManualTest.addEventListener('click', () => {
+                addLog('Manual speed test triggered.', 'info');
+                runTelemetryInspect();
+            });
+
+            // Alarm: Arm
+            dom.btnArm.addEventListener('click', () => {
+                APP_STATE.alarmArmed = true;
+                dom.alarmControlBox.classList.add('armed');
+                // If currently offline, re‑trigger the siren
+                if (!APP_STATE.isOnline) {
+                    triggerSirenAlarm();
+                }
+                addLog('Alarm ARMED.', 'info');
+            });
+
+            // Alarm: Mute
+            dom.btnMute.addEventListener('click', () => {
+                APP_STATE.alarmArmed = false;
+                dom.alarmControlBox.classList.remove('armed');
+                silenceEmergencyAlarm();
+                addLog('Alarm MUTED.', 'warn');
+            });
+
+            // Alarm: Snooze
+            dom.btnSnooze.addEventListener('click', () => {
+                APP_STATE.alarmSnoozed = true;
+                silenceEmergencyAlarm();
+                addLog('Alarm snoozed for 5 min.', 'info');
+                if (APP_STATE.alarmSnoozeTimeout) clearTimeout(APP_STATE.alarmSnoozeTimeout);
+                APP_STATE.alarmSnoozeTimeout = setTimeout(() => {
+                    APP_STATE.alarmSnoozed = false;
+                    addLog('Snooze ended. Alarm re‑armed.', 'info');
+                    if (!APP_STATE.isOnline && APP_STATE.alarmArmed) {
+                        triggerSirenAlarm();
+                    }
+                }, 5 * 60 * 1000);
+            });
+
+            // Network events
+            window.addEventListener('online', () => {
+                addLog('Browser online event fired.', 'info');
+                runTelemetryInspect();
+            });
+            window.addEventListener('offline', () => {
+                addLog('Browser offline event fired.', 'error');
+                handleInspectFailure();
+            });
+
+            // Chart tabs
+            document.querySelectorAll('.chart-tab').forEach(tab => {
+                tab.addEventListener('click', (e) => {
+                    document.querySelectorAll('.chart-tab').forEach(t => t.classList.remove('active'));
+                    e.target.classList.add('active');
+                    APP_STATE.chartRangeMinutes = parseInt(e.target.dataset.range);
+                    addLog(`Chart range: ${APP_STATE.chartRangeMinutes} min`, 'info');
+                    drawCanvasHistoryChart();
+                });
+            });
+
+            // Audio enable overlay — button + click on overlay
+            dom.audioEnableBtn.addEventListener('click', (e) => {
+                e.stopPropagation();
+                resumeAudioContext();
+                dom.audioEnableOverlay.style.display = 'none';
+            });
+            dom.audioEnableOverlay.addEventListener('click', () => {
+                resumeAudioContext();
+                dom.audioEnableOverlay.style.display = 'none';
+            });
+        }
+
+        /* ============================================================
+               BOOTSTRAP
+               ============================================================ */
+
+        window.addEventListener('DOMContentLoaded', () => {
+            // 1. Pre‑load audio engine FIRST
+            initAudioEngine();
+
+            // 2. Clock
+            setInterval(updateClock, 1000);
+            updateClock();
+
+            // 3. Particles
+            initParticles();
+
+            // 4. Event listeners
+            setupEventListeners();
+
+            // 5. Network info
+            fetchPublicNetworkInfo();
+
+            // 6. Start telemetry loop
+            runTelemetryInspect();
+            APP_STATE.testInterval = setInterval(runTelemetryInspect, 2500);
+
+            // 7. Uptime counter
+            setInterval(() => {
+                APP_STATE.uptimeSeconds++;
+                const hrs = Math.floor(APP_STATE.uptimeSeconds / 3600);
+                const mins = Math.floor((APP_STATE.uptimeSeconds % 3600) / 60);
+                const secs = APP_STATE.uptimeSeconds % 60;
+                dom.systemUptime.textContent = `${hrs}h ${mins}m ${secs}s`;
+
+                if (!APP_STATE.isOnline && APP_STATE.lastDisconnectTime) {
+                    const elapsedMs = Date.now() - APP_STATE.lastDisconnectTime.getTime();
+                    dom.statTotalDowntime.textContent = Math.round((APP_STATE.totalDowntimeMs + elapsedMs) / 1000) + 's';
+                }
+            }, 1000);
+
+            // 8. Hide loading screen
+            setTimeout(() => {
+                dom.loadingScreen.style.opacity = '0';
+                setTimeout(() => dom.loadingScreen.style.visibility = 'hidden', 500);
+            }, 1400);
+
+            addLog('🚀 System boot complete. Siren engine pre‑loaded.', 'info');
+        });
+
+        /* ============================================================
+               GLOBAL EXPOSURE (for inline onclick)
+               ============================================================ */
+        window.muteSirenFromOverlay = muteSirenFromOverlay;
+        window.retryConnectionNow = retryConnectionNow;
+        window.exportLogsCSV = exportLogsCSV;
+        window.clearConsoleLogs = clearConsoleLogs;
+        window.resumeAudioContext = resumeAudioContext;
     </script>
 </body>
 </html>
